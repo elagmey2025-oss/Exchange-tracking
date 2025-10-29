@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تتبع الصرف اليومي — اختبار</title>
+<style>
+body{font-family:"Cairo";margin:20px;background:#f4f4f4}
+.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.1);margin-bottom:20px}
+input,button{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:5px;font-size:16px}
+button{background:#2196f3;color:#fff;border:none;cursor:pointer}
+button:hover{background:#1976d2}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ddd;padding:8px;text-align:center}
+th{background:#eee}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>إضافة صرف</h2>
+  <input type="number" id="expenseAmount" placeholder="المبلغ">
+  <input type="text" id="expenseReason" placeholder="السبب">
+  <button onclick="addExpense()">أضف صرف</button>
+  <table id="expenseTable">
+    <thead><tr><th>المبلغ</th><th>السبب</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>إضافة دخل</h2>
+  <input type="number" id="incomeAmount" placeholder="المبلغ">
+  <input type="text" id="incomeReason" placeholder="السبب">
+  <button onclick="addIncome()">أضف دخل</button>
+  <table id="incomeTable">
+    <thead><tr><th>المبلغ</th><th>السبب</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+let expenses=[], incomes=[];
+
+function addExpense(){
+  const amount=parseFloat(document.getElementById('expenseAmount').value);
+  const reason=document.getElementById('expenseReason').value.trim();
+  if(amount>0 && reason){
+    expenses.push({amount,reason});
+    render();
+    document.getElementById('expenseAmount').value='';
+    document.getElementById('expenseReason').value='';
+  }else{
+    alert('أدخل مبلغ وسبب');
+  }
+}
+
+function addIncome(){
+  const amount=parseFloat(document.getElementById('incomeAmount').value);
+  const reason=document.getElementById('incomeReason').value.trim();
+  if(amount>0 && reason){
+    incomes.push({amount,reason});
+    render();
+    document.getElementById('incomeAmount').value='';
+    document.getElementById('incomeReason').value='';
+  }else{
+    alert('أدخل مبلغ وسبب');
+  }
+}
+
+function render(){
+  const eBody=document.querySelector('#expenseTable tbody');
+  const iBody=document.querySelector('#incomeTable tbody');
+  eBody.innerHTML=''; iBody.innerHTML='';
+  expenses.forEach(e=>{
+    eBody.innerHTML+=<tr><td>${e.amount.toFixed(2)}</td><td>${e.reason}</td></tr>;
+  });
+  incomes.forEach(i=>{
+    iBody.innerHTML+=<tr><td>${i.amount.toFixed(2)}</td><td>${i.reason}</td></tr>;
+  });
+}
+</script>
+</body>
+</html>
